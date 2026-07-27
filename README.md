@@ -1,22 +1,22 @@
-# RAG Chatbot for Websites
+# RAG Chatbot Platform
 
 A retrieval-augmented-generation (RAG) chatbot that answers visitor questions
 using **only a website's own content** — no hallucinated answers, with source
 links on every response. It ships as an embeddable chat widget backed by a
-serverless API.
+serverless API, and works with content pulled from any source: a CMS, a flat
+JSON export, or a custom scraper.
 
-> **Live demo:** _add your deployed URL here_ · **Demo video:** _add a Loom/GIF link here_
+> **Live demo:** [rag-bot-dup.vercel.app](https://rag-bot-dup.vercel.app/)
 
-This repository is a sanitized, self-contained version of a chatbot I built and
-deployed on a production WordPress site. All client content has been replaced
-with sample data for a fictional organization, *Meridian Community Network*.
+This build uses sample data for a fictional organization, *Meridian Community
+Network*, to demonstrate the full pipeline end to end.
 
 ---
 
 ## What it does
 
-1. Ingests a website's pages and posts.
-2. Splits them into overlapping chunks and embeds each chunk as a vector.
+1. Ingests content from any source — a CMS, a REST API, or a flat file.
+2. Splits it into overlapping chunks and embeds each chunk as a vector.
 3. On each question, embeds the query, retrieves the most similar chunks, and
    asks an LLM to answer **grounded only in those chunks**.
 4. Returns the answer plus links to the source pages it used.
@@ -25,11 +25,11 @@ with sample data for a fictional organization, *Meridian Community Network*.
 
 ```
                  INGESTION (offline, run once)
-  WordPress REST API ─► fetch ─► chunk ─► embed ─► store
-                                   │         │        │
-                            chunks.json   Gemini   vector store
-                                          embed-001 (Supabase pgvector
-                                                     OR local JSON)
+  Content source ─► fetch ─► chunk ─► embed ─► store
+                                │         │        │
+                          chunks.json   Gemini   vector store
+                                        embed-001 (Supabase pgvector
+                                                   OR local JSON)
 
                  QUERY (per request)
   Widget ─► /api/ask ─► embed query ─► retrieve top-k ─► build grounded
@@ -106,15 +106,18 @@ npm run eval
 
 ## Using your own content
 
-Point the ingester at any WordPress site's REST API:
+The ingest pipeline is source-agnostic by design — `lib/rag.js` and the rest of
+the pipeline don't care where chunks came from. `ingest/fetch-content.js`
+ships with a working example built against a WordPress-style REST API
+(configured via `SITE_URL` in `.env`); swap the fetch logic in that one file to
+target a different CMS or API.
 
 ```bash
-# set SITE_URL in .env, then:
 npm run fetch && npm run ingest
 ```
 
-Or replace `data/raw-content.json` with your own array of
-`{ id, title, content, url }` items and run `npm run ingest`.
+Or skip the fetcher entirely and replace `data/raw-content.json` with your own
+array of `{ id, title, content, url }` items, then run `npm run ingest`.
 
 ## Project structure
 

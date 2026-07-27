@@ -5,7 +5,7 @@
     "source_title": "About",
     "source_url": "https://meridian-community.example/about",
     "chunk_index": 0,
-    "content": "About Meridian Community Network Meridian Community Network is a fictional community organization used here as sample data for a retrieval-augmented generation (RAG) demo. Meridian helps neighbors in mid-sized cities discover local events, find short-term housing, and connect with people who share their interests. The organization runs several programs. Neighbors Exchange is our listings board for rooms, sublets, and community swaps. Meridian Nights is our live events program, which hosts music evenings, food markets, and seasonal festivals across partner cities."
+    "content": "About Meridian Community Network Meridian Community Network is a community organization that helps neighbors in mid-sized cities discover local events, find short-term housing, and connect with people who share their interests. The organization runs several programs. Neighbors Exchange is our listings board for rooms, sublets, and community swaps. Meridian Nights is our live events program, which hosts music evenings, food markets, and seasonal festivals across partner cities. Meridian Talks is our online series of short interviews and how-to guides that help newcomers settle into a new city, covering practical topics such as opening a bank account, finding a family doctor, and navigating public transport. Our mission is to make it easier for people to feel at home somewhere new."
   },
   {
     "id": "page-1-chunk-1",
@@ -13,7 +13,7 @@
     "source_title": "About",
     "source_url": "https://meridian-community.example/about",
     "chunk_index": 1,
-    "content": "nts program, which hosts music evenings, food markets, and seasonal festivals across partner cities. Meridian Talks is our online series of short interviews and how-to guides that help newcomers settle into a new city, covering practical topics such as opening a bank account, finding a family doctor, and navigating public transport. Our mission is to make it easier for people to feel at home somewhere new. We believe strong local connections make cities friendlier and more resilient, and we build simple tools and gatherings that bring people together. Meridian is run by a small distributed team and a network of local volunteers who organize events and moderate listings in their own neighborhoods."
+    "content": "igating public transport. Our mission is to make it easier for people to feel at home somewhere new. We believe strong local connections make cities friendlier and more resilient, and we build simple tools and gatherings that bring people together. Meridian is run by a small distributed team and a network of local volunteers who organize events and moderate listings in their own neighborhoods."
   },
   {
     "id": "page-2-chunk-0",

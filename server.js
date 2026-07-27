@@ -22,16 +22,15 @@ const server = http.createServer(async (req, res) => {
     const widget = fs.readFileSync(WIDGET_PATH, "utf8");
     const page = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RAG Chatbot Demo</title>
+<title>${config.ORG_NAME} Assistant</title>
 <style>body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;margin:0;
 padding:48px 24px;color:#1a2233;background:#f6f8fb}
 .wrap{max-width:640px;margin:0 auto}h1{font-size:24px}code{background:#eef1f6;
 padding:2px 6px;border-radius:5px}li{margin:6px 0;line-height:1.5}</style></head>
 <body><div class="wrap">
-<h1>RAG Chatbot — live demo</h1>
-<p>This page hosts a retrieval-augmented-generation chatbot. Click the robot in the
-bottom-right corner and ask a question about the sample organization
-(<strong>${config.ORG_NAME}</strong>).</p>
+<h1>${config.ORG_NAME} — assistant</h1>
+<p>Ask a question below. The assistant answers using ${config.ORG_NAME}'s own
+content, and every response includes links to the pages it drew from.</p>
 <p>Try:</p>
 <ul>
 <li>What does ${config.ORG_NAME} do?</li>
@@ -39,7 +38,6 @@ bottom-right corner and ask a question about the sample organization
 <li>What are the advertising fees?</li>
 <li>Do you collect personal data?</li>
 </ul>
-<p style="color:#667">Retrieval mode: <code>${config.USE_SUPABASE ? "Supabase (pgvector)" : "local embeddings file"}</code></p>
 </div>
 ${widget}
 </body></html>`;

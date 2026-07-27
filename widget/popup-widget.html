@@ -1,5 +1,5 @@
 <style>
-  /* ---------------- LAUNCHER: floating robot (replaces old bubble) ---------------- */
+  /* ---------------- LAUNCHER: floating robot ---------------- */
   #rag-chat-bubble-wrapper {
     position: fixed;
     bottom: calc(18px + env(safe-area-inset-bottom, 0px));
@@ -66,7 +66,7 @@
   @keyframes rag-pop { 0%,100% { transform: translateY(-2px) scale(1.04); } 50% { transform: translateY(-9px) scale(1.04); } }
   #rag-chat-bubble-wrapper:hover #rag-arm-l { animation: rag-wave 0.7s ease-in-out infinite; }
 
-  /* thinking state — JS adds .thinking to #rag-chat-bubble (unchanged) */
+  /* thinking state — JS adds .thinking to #rag-chat-bubble */
   #rag-chat-bubble.thinking #rag-head { animation: rag-tilt 0.7s ease-in-out infinite alternate; }
   @keyframes rag-tilt { 0% { transform: rotate(-6deg); } 100% { transform: rotate(6deg); } }
   #rag-chat-bubble.thinking #rag-arm-r { animation: rag-wave 0.45s ease-in-out infinite; }
@@ -91,7 +91,7 @@
     #rag-ant-l, #rag-ant-r, #rag-shadow { animation: none !important; }
   }
 
-  /* ---------------- CHAT WINDOW (your original gold theme) ---------------- */
+  /* ---------------- CHAT WINDOW ---------------- */
   #rag-chat-window {
     position: fixed;
     bottom: 140px;
