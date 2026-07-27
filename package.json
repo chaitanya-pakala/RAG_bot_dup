@@ -1,0 +1,22 @@
+{
+  "name": "rag-chatbot",
+  "version": "1.0.0",
+  "description": "A retrieval-augmented-generation (RAG) chatbot that answers questions from a website's own content. Embeddable widget + serverless API.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "fetch": "node ingest/fetch-content.js",
+    "chunk": "node ingest/chunk.js",
+    "embed": "node ingest/embed.js",
+    "store": "node ingest/store.js",
+    "ingest": "node ingest/chunk.js && node ingest/embed.js",
+    "eval": "node eval/run-eval.js"
+  },
+  "keywords": ["rag", "llm", "chatbot", "embeddings", "gemini", "vector-search"],
+  "license": "MIT",
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "@supabase/supabase-js": "^2.110.8",
+    "dotenv": "^17.4.2"
+  }
+}

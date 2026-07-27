@@ -1,0 +1,106 @@
+[
+  {
+    "id": "page-1-chunk-0",
+    "source_id": "page-1",
+    "source_title": "About",
+    "source_url": "https://meridian-community.example/about",
+    "chunk_index": 0,
+    "content": "About Meridian Community Network Meridian Community Network is a fictional community organization used here as sample data for a retrieval-augmented generation (RAG) demo. Meridian helps neighbors in mid-sized cities discover local events, find short-term housing, and connect with people who share their interests. The organization runs several programs. Neighbors Exchange is our listings board for rooms, sublets, and community swaps. Meridian Nights is our live events program, which hosts music evenings, food markets, and seasonal festivals across partner cities."
+  },
+  {
+    "id": "page-1-chunk-1",
+    "source_id": "page-1",
+    "source_title": "About",
+    "source_url": "https://meridian-community.example/about",
+    "chunk_index": 1,
+    "content": "nts program, which hosts music evenings, food markets, and seasonal festivals across partner cities. Meridian Talks is our online series of short interviews and how-to guides that help newcomers settle into a new city, covering practical topics such as opening a bank account, finding a family doctor, and navigating public transport. Our mission is to make it easier for people to feel at home somewhere new. We believe strong local connections make cities friendlier and more resilient, and we build simple tools and gatherings that bring people together. Meridian is run by a small distributed team and a network of local volunteers who organize events and moderate listings in their own neighborhoods."
+  },
+  {
+    "id": "page-2-chunk-0",
+    "source_id": "page-2",
+    "source_title": "Services",
+    "source_url": "https://meridian-community.example/services",
+    "chunk_index": 0,
+    "content": "What we provide Meridian Community Network offers three main services. Neighbors Exchange is a listings platform that helps people find short-term housing, rooms, and sublets when they move to a new city. It provides an easy-to-use interface for searching and posting rentals, and connects newcomers with verified local hosts so they can settle in quickly and safely. Listings are free for individuals and are reviewed by local volunteers before they go live. Meridian Nights is our live events program. We organize music evenings, food markets, and cultural festivals in partner cities throughout the year, with a focus on welcoming, family-friendly gatherings where neighbors can meet."
+  },
+  {
+    "id": "page-2-chunk-1",
+    "source_id": "page-2",
+    "source_title": "Services",
+    "source_url": "https://meridian-community.example/services",
+    "chunk_index": 1,
+    "content": "throughout the year, with a focus on welcoming, family-friendly gatherings where neighbors can meet. Tickets for most events are low-cost or free, and community members can apply to host their own event through the platform. Meridian Talks is an online series of short interviews and practical how-to guides for people adjusting to life in a new place. Episodes cover everyday topics such as setting up utilities, finding schools and clinics, and understanding local transit, so newcomers can find clear answers without hunting across dozens of websites."
+  },
+  {
+    "id": "page-3-chunk-0",
+    "source_id": "page-3",
+    "source_title": "Events",
+    "source_url": "https://meridian-community.example/events",
+    "chunk_index": 0,
+    "content": "Upcoming events Meridian Nights runs a rotating calendar of community events across our partner cities. Typical events include weekend food markets featuring local vendors, outdoor music evenings in public parks, and seasonal festivals that celebrate the different cultures represented in each neighborhood. Most events are free to attend, and ticketed events are kept low-cost to keep them accessible. Community members can browse the full calendar on the events page, filter by city and category, and reserve a spot in advance. Anyone can also apply to host an event: submit a short proposal describing the event, the expected number of guests, and any support you need, and a local coordinator will follow up within a few days. We ask hosts to keep events inclusive and open to newcomers."
+  },
+  {
+    "id": "page-3-chunk-1",
+    "source_id": "page-3",
+    "source_title": "Events",
+    "source_url": "https://meridian-community.example/events",
+    "chunk_index": 1,
+    "content": "nator will follow up within a few days. We ask hosts to keep events inclusive and open to newcomers. All event pages list the date, time, location, and a contact for questions, and popular events often sell out early, so reserving ahead is recommended."
+  },
+  {
+    "id": "page-4-chunk-0",
+    "source_id": "page-4",
+    "source_title": "Terms and Conditions",
+    "source_url": "https://meridian-community.example/terms-and-conditions",
+    "chunk_index": 0,
+    "content": "Terms and Conditions Effective date: January 1, 2026. Introduction Welcome to Meridian Community Network. These Terms and Conditions govern your use of our website and services. By accessing or using our site, you agree to be bound by these terms. Use of the website You agree to use the website only for lawful purposes and not in any way that damages the website or impairs its availability. Intellectual property Unless otherwise stated, Meridian Community Network owns the intellectual property rights in the website and its material. User content By submitting content such as listings or event proposals, you grant Meridian a non-exclusive, royalty-free license to display and distribute that content on the platform. Advertising fees Meridian may display advertisements on the website."
+  },
+  {
+    "id": "page-4-chunk-1",
+    "source_id": "page-4",
+    "source_title": "Terms and Conditions",
+    "source_url": "https://meridian-community.example/terms-and-conditions",
+    "chunk_index": 1,
+    "content": "e that content on the platform. Advertising fees Meridian may display advertisements on the website. In consideration for advertising space, Meridian charges advertisers the following sample rates: banner ads are 200 dollars per month, sidebar ads are 120 dollars per month, and sponsored posts are 75 dollars per post. Advertisers must comply with all applicable laws, and Meridian reserves the right to refuse or remove any advertisement at its sole discretion. Limitation of liability Meridian is not liable for any loss or damage arising from your use of the website. Changes We may update these terms from time to time and will post any changes on this page."
+  },
+  {
+    "id": "page-5-chunk-0",
+    "source_id": "page-5",
+    "source_title": "Privacy Policy",
+    "source_url": "https://meridian-community.example/privacy-policy",
+    "chunk_index": 0,
+    "content": "Privacy Policy Effective date: January 1, 2026. Introduction Meridian Community Network values your privacy and is committed to protecting your personal information. This Privacy Policy explains what we collect, how we use it, and the choices you have. Information we collect Personal information: when you create an account, post a listing, subscribe to updates, or fill out a form, we may collect your name, email address, and phone number. Usage data: we may collect information about how you access the site, including your IP address, browser type, pages visited, and time spent on pages."
+  },
+  {
+    "id": "page-5-chunk-1",
+    "source_id": "page-5",
+    "source_title": "Privacy Policy",
+    "source_url": "https://meridian-community.example/privacy-policy",
+    "chunk_index": 1,
+    "content": "ou access the site, including your IP address, browser type, pages visited, and time spent on pages. How we use your information We use collected information to provide and maintain the service, improve the website, communicate with you including updates and event reminders, analyze usage patterns, and comply with legal obligations. Cookies We use cookies and similar technologies to remember your preferences and understand how the site is used. You can control cookies through your browser settings. Sharing your information We do not sell your personal information. We share it only with trusted providers who help operate the site, or when required to comply with the law. Your rights Depending on your location, you may have the right to access, correct, or delete your personal data."
+  },
+  {
+    "id": "page-5-chunk-2",
+    "source_id": "page-5",
+    "source_title": "Privacy Policy",
+    "source_url": "https://meridian-community.example/privacy-policy",
+    "chunk_index": 2,
+    "content": "Depending on your location, you may have the right to access, correct, or delete your personal data. Contact To exercise these rights, use the contact form on our website."
+  },
+  {
+    "id": "page-6-chunk-0",
+    "source_id": "page-6",
+    "source_title": "Community Talks",
+    "source_url": "https://meridian-community.example/community-talks",
+    "chunk_index": 0,
+    "content": "Meridian Talks Meridian Talks is our online series of short interviews and practical guides for people who are new to a city. Each episode is a focused ten to fifteen minute conversation with a local expert or a longtime resident, paired with a written summary and a checklist. Popular episodes cover how to open a local bank account, how to register with a family doctor and find a nearby clinic, how to read and use the public transit system, how to find childcare and schools, and how to meet people and build a social circle after moving. The goal of Meridian Talks is to save newcomers time by putting trustworthy, city-specific answers in one place instead of scattered across many websites and forums."
+  },
+  {
+    "id": "page-6-chunk-1",
+    "source_id": "page-6",
+    "source_title": "Community Talks",
+    "source_url": "https://meridian-community.example/community-talks",
+    "chunk_index": 1,
+    "content": "rustworthy, city-specific answers in one place instead of scattered across many websites and forums. New episodes are published every two weeks, and community members can suggest topics or volunteer to be interviewed through the website. All episodes are free to watch and read, and transcripts are available so the guidance is easy to search and reference later."
+  }
+]

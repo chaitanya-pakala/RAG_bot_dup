@@ -1,0 +1,302 @@
+<style>
+  /* ---------------- LAUNCHER: floating robot (replaces old bubble) ---------------- */
+  #rag-chat-bubble-wrapper {
+    position: fixed;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    right: calc(18px + env(safe-area-inset-right, 0px));
+    width: 66px;
+    height: 104px;
+    z-index: 9999;
+    animation: rag-roll 11s ease-in-out infinite;   /* glide out + roll */
+  }
+  @keyframes rag-roll {
+    0%   { transform: translateX(0) rotate(0deg); }
+    35%  { transform: translateX(-40px) rotate(0deg); }
+    55%  { transform: translateX(-40px) rotate(360deg); }
+    90%  { transform: translateX(0) rotate(360deg); }
+    100% { transform: translateX(0) rotate(360deg); }
+  }
+
+  #rag-chat-bubble {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #rag-robot-icon {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+    filter: drop-shadow(0 6px 5px rgba(0,0,0,0.3));
+  }
+
+  #rag-inner { animation: rag-bob 2.6s ease-in-out infinite; }
+  @keyframes rag-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+  #rag-head { transform-box: fill-box; transform-origin: 50% 100%; }
+  #rag-body { transform-box: fill-box; transform-origin: 50% 20%; animation: rag-float 2.6s ease-in-out infinite; }
+  @keyframes rag-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+
+  /* right hand waves constantly; left hand gentle sway */
+  #rag-arm-r { transform-box: fill-box; transform-origin: 22% 88%; animation: rag-wave 0.9s ease-in-out infinite; }
+  @keyframes rag-wave { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(16deg); } }
+  #rag-arm-l { transform-box: fill-box; transform-origin: 70% 12%; animation: rag-sway 2.6s ease-in-out infinite; }
+  @keyframes rag-sway { 0%,100% { transform: rotate(5deg); } 50% { transform: rotate(-5deg); } }
+
+  #rag-ant-l { transform-box: fill-box; transform-origin: 50% 100%; animation: rag-al 3s ease-in-out infinite; }
+  #rag-ant-r { transform-box: fill-box; transform-origin: 50% 100%; animation: rag-ar 3s ease-in-out infinite; }
+  @keyframes rag-al { 0%,100% { transform: rotate(0); } 50% { transform: rotate(-5deg); } }
+  @keyframes rag-ar { 0%,100% { transform: rotate(0); } 50% { transform: rotate(5deg); } }
+
+  #rag-shadow { animation: rag-sh 2.6s ease-in-out infinite; }
+  @keyframes rag-sh { 0%,100% { opacity: .5; } 50% { opacity: .32; } }
+
+  /* hover: stop rolling, both hands wave, gentle pop */
+  #rag-chat-bubble-wrapper:hover { animation-play-state: paused; }
+  #rag-chat-bubble-wrapper:hover #rag-inner { animation: rag-pop 1s ease-in-out infinite; }
+  @keyframes rag-pop { 0%,100% { transform: translateY(-2px) scale(1.04); } 50% { transform: translateY(-9px) scale(1.04); } }
+  #rag-chat-bubble-wrapper:hover #rag-arm-l { animation: rag-wave 0.7s ease-in-out infinite; }
+
+  /* thinking state — JS adds .thinking to #rag-chat-bubble (unchanged) */
+  #rag-chat-bubble.thinking #rag-head { animation: rag-tilt 0.7s ease-in-out infinite alternate; }
+  @keyframes rag-tilt { 0% { transform: rotate(-6deg); } 100% { transform: rotate(6deg); } }
+  #rag-chat-bubble.thinking #rag-arm-r { animation: rag-wave 0.45s ease-in-out infinite; }
+
+  @media (max-width: 600px) {
+    #rag-chat-bubble-wrapper {
+      width: 52px; height: 82px;
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      right: calc(12px + env(safe-area-inset-right, 0px));
+      animation-name: rag-roll-sm;
+    }
+    @keyframes rag-roll-sm {
+      0%   { transform: translateX(0) rotate(0); }
+      35%  { transform: translateX(-26px) rotate(0); }
+      55%  { transform: translateX(-26px) rotate(360deg); }
+      90%  { transform: translateX(0) rotate(360deg); }
+      100% { transform: translateX(0) rotate(360deg); }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #rag-chat-bubble-wrapper, #rag-inner, #rag-body, #rag-arm-l, #rag-arm-r,
+    #rag-ant-l, #rag-ant-r, #rag-shadow { animation: none !important; }
+  }
+
+  /* ---------------- CHAT WINDOW (your original gold theme) ---------------- */
+  #rag-chat-window {
+    position: fixed;
+    bottom: 140px;
+    right: 24px;
+    width: 340px;
+    max-width: 90vw;
+    height: 460px;
+    max-height: 70vh;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 9999;
+    font-family: -apple-system, Segoe UI, Roboto, sans-serif;
+  }
+  #rag-chat-window.open { display: flex; }
+  #rag-chat-header {
+    background: #b8860b;
+    color: white;
+    padding: 14px 16px;
+    font-weight: 600;
+    font-size: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  #rag-chat-close { cursor: pointer; font-size: 18px; background: none; border: none; color: white; }
+  #rag-chat-messages { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .rag-message { padding: 9px 12px; border-radius: 12px; max-width: 82%; line-height: 1.4; font-size: 13px; white-space: pre-wrap; }
+  .rag-user-message { background: #b8860b; color: white; align-self: flex-end; }
+  .rag-bot-message { background: #f0f0f0; color: #222; align-self: flex-start; }
+  .rag-sources { font-size: 11px; color: #666; margin-top: 5px; }
+  .rag-sources a { color: #b8860b; }
+  #rag-chat-input-row { display: flex; border-top: 1px solid #eee; padding: 10px; gap: 6px; }
+  #rag-chat-input { flex: 1; padding: 8px 10px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; }
+  #rag-chat-send { background: #b8860b; color: white; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 13px; }
+  #rag-chat-send:disabled { opacity: 0.5; cursor: default; }
+  @media (max-width: 600px) {
+    #rag-chat-window { bottom: 104px; right: 4vw; width: 92vw; height: 66vh; }
+  }
+</style>
+
+<div id="rag-chat-bubble-wrapper">
+  <button id="rag-chat-bubble" aria-label="Open assistant">
+    <svg id="rag-robot-icon" viewBox="0 0 120 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+      <defs>
+        <linearGradient id="rag-shell" x1="0.2" y1="0" x2="0.7" y2="1">
+          <stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#e2ebf6"/><stop offset="1" stop-color="#aec1d9"/>
+        </linearGradient>
+        <linearGradient id="rag-navy" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1e3050"/><stop offset="1" stop-color="#0a1424"/>
+        </linearGradient>
+        <radialGradient id="rag-blue" cx="0.4" cy="0.35" r="0.75">
+          <stop offset="0" stop-color="#78c6ff"/><stop offset="0.55" stop-color="#2f97e8"/><stop offset="1" stop-color="#1160bd"/>
+        </radialGradient>
+        <radialGradient id="rag-face" cx="0.5" cy="0.32" r="0.85">
+          <stop offset="0" stop-color="#26324c"/><stop offset="0.65" stop-color="#111b30"/><stop offset="1" stop-color="#080e1c"/>
+        </radialGradient>
+      </defs>
+
+      <ellipse id="rag-shadow" cx="60" cy="168" rx="30" ry="6" fill="#000" opacity="0.5"/>
+
+      <g id="rag-inner">
+        <!-- ARMS -->
+        <g id="rag-arm-l">
+          <path d="M42 116 L36 140" stroke="url(#rag-navy)" stroke-width="8" stroke-linecap="round" fill="none"/>
+          <circle cx="35" cy="143" r="7" fill="url(#rag-shell)" stroke="#8ea6c4" stroke-width="1"/>
+        </g>
+        <g id="rag-arm-r">
+          <path d="M80 116 L99 92" stroke="url(#rag-navy)" stroke-width="8" stroke-linecap="round" fill="none"/>
+          <circle cx="101" cy="89" r="7" fill="url(#rag-shell)" stroke="#8ea6c4" stroke-width="1"/>
+        </g>
+
+        <!-- BODY (small) -->
+        <g id="rag-body">
+          <ellipse cx="60" cy="130" rx="21" ry="21" fill="url(#rag-shell)"/>
+          <ellipse cx="51" cy="122" rx="7" ry="9" fill="#ffffff" opacity="0.55"/>
+          <circle cx="60" cy="131" r="11" fill="url(#rag-blue)"/>
+          <path d="M60 124 C66 131 66 137 60 140 C54 137 54 131 60 124 Z" fill="#eaf6ff"/>
+        </g>
+
+        <!-- ANTENNAE -->
+        <g id="rag-ant-l"><path d="M46 32 Q36 14 32 8" stroke="url(#rag-navy)" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="32" cy="7" r="4.5" fill="url(#rag-blue)"/></g>
+        <g id="rag-ant-r"><path d="M74 32 Q84 14 88 8" stroke="url(#rag-navy)" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="88" cy="7" r="4.5" fill="url(#rag-blue)"/></g>
+
+        <!-- SIDE DISCS -->
+        <circle cx="16" cy="64" r="10" fill="url(#rag-shell)"/><circle cx="16" cy="64" r="4.5" fill="url(#rag-blue)"/>
+        <circle cx="104" cy="64" r="10" fill="url(#rag-shell)"/><circle cx="104" cy="64" r="4.5" fill="url(#rag-blue)"/>
+
+        <!-- HEAD -->
+        <g id="rag-head">
+          <rect x="18" y="26" width="84" height="74" rx="32" fill="url(#rag-shell)"/>
+          <ellipse cx="42" cy="44" rx="17" ry="10" fill="#ffffff" opacity="0.55"/>
+          <circle cx="60" cy="38" r="3.5" fill="url(#rag-blue)"/>
+          <!-- face -->
+          <rect x="32" y="48" width="56" height="42" rx="17" fill="url(#rag-face)"/>
+          <!-- aggressive brows -->
+          <path d="M39 55 L57 61" stroke="#0a1424" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M81 55 L63 61" stroke="#0a1424" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- angled solid eyes (no glow) -->
+          <rect x="41" y="61" width="15" height="9" rx="3.5" fill="#5bc8ff" transform="rotate(17 48 65)"/>
+          <rect x="64" y="61" width="15" height="9" rx="3.5" fill="#5bc8ff" transform="rotate(-17 72 65)"/>
+          <!-- determined mouth -->
+          <path d="M52 82 L60 84 L68 82" stroke="#5bc8ff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </g>
+    </svg>
+  </button>
+</div>
+
+<div id="rag-chat-window">
+  <div id="rag-chat-header">
+    Ask the Assistant
+    <button id="rag-chat-close">✕</button>
+  </div>
+  <div id="rag-chat-messages"></div>
+  <div id="rag-chat-input-row">
+    <input id="rag-chat-input" type="text" placeholder="Ask a question..." />
+    <button id="rag-chat-send">Send</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  const API_URL = (typeof window !== "undefined" && window.RAG_API_URL) || "/api/ask";
+
+  const bubble = document.getElementById("rag-chat-bubble");
+  const chatWindow = document.getElementById("rag-chat-window");
+  const closeBtn = document.getElementById("rag-chat-close");
+  const messagesEl = document.getElementById("rag-chat-messages");
+  const inputEl = document.getElementById("rag-chat-input");
+  const sendBtn = document.getElementById("rag-chat-send");
+
+  let greeted = false;
+
+  bubble.addEventListener("click", () => {
+    chatWindow.classList.toggle("open");
+    if (!greeted) {
+      addMessage("Hi! Ask me anything about this organization.", "bot");
+      greeted = true;
+    }
+  });
+  closeBtn.addEventListener("click", () => chatWindow.classList.remove("open"));
+
+  function addMessage(text, sender, sources) {
+    const el = document.createElement("div");
+    el.className = "rag-message " + (sender === "user" ? "rag-user-message" : "rag-bot-message");
+    el.textContent = text;
+
+    if (sources && sources.length > 0) {
+      const uniqueSources = [...new Map(sources.map(s => [s.url, s])).values()];
+      const sourcesEl = document.createElement("div");
+      sourcesEl.className = "rag-sources";
+      sourcesEl.innerHTML = "Sources: " + uniqueSources
+        .map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.title}</a>`)
+        .join(", ");
+      el.appendChild(sourcesEl);
+    }
+
+    messagesEl.appendChild(el);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  async function sendQuestion() {
+    const question = inputEl.value.trim();
+    if (!question) return;
+
+    addMessage(question, "user");
+    inputEl.value = "";
+    sendBtn.disabled = true;
+    bubble.classList.add("thinking");
+
+    const loadingEl = document.createElement("div");
+    loadingEl.className = "rag-message rag-bot-message";
+    loadingEl.textContent = "Thinking...";
+    messagesEl.appendChild(loadingEl);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+
+    try {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question }),
+      });
+      const data = await res.json();
+      loadingEl.remove();
+
+      if (data.error) {
+        addMessage("Sorry, something went wrong: " + data.error, "bot");
+      } else {
+        addMessage(data.answer, "bot", data.sources);
+      }
+    } catch (err) {
+      loadingEl.remove();
+      addMessage("Sorry, I couldn't reach the server. Please try again.", "bot");
+    }
+
+    bubble.classList.remove("thinking");
+    sendBtn.disabled = false;
+    inputEl.focus();
+  }
+
+  sendBtn.addEventListener("click", sendQuestion);
+  inputEl.addEventListener("keydown", (e) => { if (e.key === "Enter") sendQuestion(); });
+})();
+</script>
