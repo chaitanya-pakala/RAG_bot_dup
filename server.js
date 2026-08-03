@@ -3,6 +3,7 @@ import fs from "fs";
 import { answerQuestion, config } from "./lib/rag.js";
 
 const PORT = process.env.PORT || 3000;
+const MAX_BODY_SIZE = 16 * 1024;
 const WIDGET_PATH = new URL("./widget/popup-widget.html", import.meta.url);
 
 function sendJson(res, status, obj) {
@@ -51,13 +52,29 @@ ${widget}
 
   if (req.method === "POST" && req.url === "/api/ask") {
     let body = "";
+    let bodySize = 0;
+    let bodyTooLarge = false;
 
     req.on("data", (chunk) => {
+      if (bodyTooLarge) return;
+
+      bodySize += chunk.length;
+      if (bodySize > MAX_BODY_SIZE) {
+        bodyTooLarge = true;
+        return;
+      }
+
       body += chunk;
     });
 
     req.on("end", async () => {
       try {
+        if (bodyTooLarge) {
+          return sendJson(res, 413, {
+            error: "Request body is too large",
+          });
+        }
+
         const { question } = JSON.parse(body || "{}");
 
         if (!question || typeof question !== "string") {
