@@ -2,8 +2,6 @@ import http from "http";
 import fs from "fs";
 import { answerQuestion, config } from "./lib/rag.js";
 
-
-
 const PORT = process.env.PORT || 3000;
 const WIDGET_PATH = new URL("./widget/popup-widget.html", import.meta.url);
 
@@ -41,6 +39,7 @@ content, and every response includes links to the pages it drew from.</p>
 </div>
 ${widget}
 </body></html>`;
+
     res.writeHead(200, { "Content-Type": "text/html" });
     res.end(page);
     return;
@@ -52,20 +51,45 @@ ${widget}
 
   if (req.method === "POST" && req.url === "/api/ask") {
     let body = "";
-    req.on("data", (chunk) => (body += chunk));
+
+    req.on("data", (chunk) => {
+      body += chunk;
+    });
+
     req.on("end", async () => {
       try {
         const { question } = JSON.parse(body || "{}");
+
         if (!question || typeof question !== "string") {
-          return sendJson(res, 400, { error: "Missing or invalid 'question' field" });
+          return sendJson(res, 400, {
+            error: "Missing or invalid 'question' field",
+          });
         }
-        const result = await answerQuestion(question);
+
+        const cleanedQuestion = question.trim();
+
+        if (cleanedQuestion.length === 0) {
+          return sendJson(res, 400, {
+            error: "Question cannot be empty",
+          });
+        }
+
+        if (cleanedQuestion.length > 1000) {
+          return sendJson(res, 400, {
+            error: "Question is too long. Maximum length is 1000 characters.",
+          });
+        }
+
+        const result = await answerQuestion(cleanedQuestion);
         sendJson(res, 200, result);
       } catch (err) {
         console.error("Error in /api/ask:", err);
-        sendJson(res, 500, { error: "Something went wrong. Please try again." });
+        sendJson(res, 500, {
+          error: "Something went wrong. Please try again.",
+        });
       }
     });
+
     return;
   }
 
@@ -75,6 +99,10 @@ ${widget}
 
 server.listen(PORT, () => {
   console.log(`\n  RAG chatbot demo running at http://localhost:${PORT}`);
-  console.log(`  Retrieval mode: ${config.USE_SUPABASE ? "Supabase (pgvector)" : "local embeddings file"}`);
+  console.log(
+    `  Retrieval mode: ${
+      config.USE_SUPABASE ? "Supabase (pgvector)" : "local embeddings file"
+    }`,
+  );
   console.log(`  Org: ${config.ORG_NAME}\n`);
 });
