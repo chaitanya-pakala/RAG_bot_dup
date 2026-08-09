@@ -10,7 +10,8 @@
     "embed": "node ingest/embed.js",
     "store": "node ingest/store.js",
     "ingest": "node ingest/chunk.js && node ingest/embed.js",
-    "eval": "node eval/run-eval.js"
+    "eval": "node eval/run-eval.js",
+    "eval:answers": "node eval/run-answer-eval.js"
   },
   "keywords": ["rag", "llm", "chatbot", "embeddings", "gemini", "vector-search"],
   "license": "MIT",
